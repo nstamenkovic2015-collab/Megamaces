@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "megamaces",
+  "version": "1.0.0",
+  "name": "Mega Maces",
+  "description": "Three new maces: Titan Mace, Detonator Mace and TNT Mace.",
+  "authors": ["You"],
+  "license": "MIT",
+  "icon": "assets/megamaces/icon.png",
+  "environment": "*",
+  "entrypoints": { "main": ["com.megamaces.MegaMaces"] },
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

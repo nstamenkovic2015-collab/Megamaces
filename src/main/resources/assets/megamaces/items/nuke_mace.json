@@ -1,0 +1,9 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "megamaces:item/tnt_mace",
+    "tints": [
+      { "type": "minecraft:constant", "value": [0.45, 1.0, 0.35] }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["NHN", "NMN", " N "],
+  "key": { "N": "minecraft:netherite_ingot", "H": "minecraft:heavy_core", "M": "minecraft:mace" },
+  "result": { "id": "megamaces:titan_mace", "count": 1 }
+}

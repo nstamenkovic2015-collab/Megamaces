@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": ["TTT", "TMT", "TTT"],
+  "key": { "T": "minecraft:tnt", "M": "megamaces:tnt_mace" },
+  "result": { "id": "megamaces:nuke_mace", "count": 1 }
+}

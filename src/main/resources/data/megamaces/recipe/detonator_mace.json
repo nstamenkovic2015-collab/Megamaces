@@ -1,0 +1,7 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [" T ", "FMF", " T "],
+  "key": { "T": "minecraft:tnt", "F": "minecraft:fire_charge", "M": "minecraft:mace" },
+  "result": { "id": "megamaces:detonator_mace", "count": 1 }
+}
