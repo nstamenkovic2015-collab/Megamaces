@@ -3,6 +3,7 @@ package com.megamaces;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -53,7 +54,7 @@ public class BarrageMaceItem extends MegaMaceItem {
         List<boolean[]> list = ACTIVE.remove(player.getUUID());
         if (list != null && !list.isEmpty()) {
             for (boolean[] stop : list) stop[0] = true;
-            player.sendSystemMessage(Component.literal("§aTNT barrage stopped."));
+            tell(player, ("§aTNT barrage stopped."));
         }
         return InteractionResult.SUCCESS;
     }
@@ -69,13 +70,17 @@ public class BarrageMaceItem extends MegaMaceItem {
         return InteractionResult.PASS;
     }
 
+    private static void tell(Player player, String msg) {
+        if (player instanceof ServerPlayer sp) sp.sendSystemMessage(Component.literal(msg));
+    }
+
     private void start(ServerLevel level, Player player, Vec3 c) {
         Fx.sound(level, c, SoundEvents.TNT_PRIMED, 2.0f, 0.4f);
         Fx.sound(level, c, SoundEvents.WARDEN_SONIC_BOOM, 1.5f, 0.4f);
         Fx.sound(level, c, SoundEvents.BEACON_ACTIVATE, 2.0f, 0.5f);
         Fx.burst(level, ParticleTypes.LARGE_SMOKE, c.add(0, 1, 0), 80, 2.0, 0.08);
         for (int r = 1; r <= 8; r++) Fx.ring(level, ParticleTypes.FLAME, c.add(0, 0.2, 0), r, 12 * r);
-        player.sendSystemMessage(Component.literal("§c☢ " + String.format("%,d", total)
+        tell(player, ("§c☢ " + String.format("%,d", total)
                 + " TNT incoming! §7Right-click the mace to stop."));
 
         boolean[] stop = {false};
